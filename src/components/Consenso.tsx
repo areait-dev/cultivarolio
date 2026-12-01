@@ -62,9 +62,9 @@ export function ConsensoProvider({ children, senzaBanner = false }: { children: 
     setPreferenze(p);
     setAperto(false);
     if (stato === "rifiutato" && eraAccettato) {
-      // revoca: cancella i cookie di Google Analytics e ricarica per fermare gli script già caricati
+      // revoca: cancella i cookie di Google Analytics e Google Ads e ricarica per fermare gli script già caricati
       for (const nome of document.cookie.split(";").map((c) => c.split("=")[0].trim())) {
-        if (nome.startsWith("_ga") || nome === "_gid") {
+        if (nome.startsWith("_ga") || nome === "_gid" || nome.startsWith("_gcl")) {
           document.cookie = `${nome}=; Max-Age=0; path=/`;
           document.cookie = `${nome}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, "")}`;
         }
