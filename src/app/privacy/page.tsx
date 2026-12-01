@@ -47,8 +47,12 @@ export default async function Privacy() {
           <h2>Quali dati trattiamo</h2>
           <p>
             Attraverso il modulo contatti raccogliamo nome e cognome, indirizzo email, il profilo che scegli (consumatore,
-            buyer, operatore Ho.Re.Ca., produttore, stampa, altro) e il testo del messaggio. Il sito non usa cookie di
-            profilazione; gli strumenti di statistica si attivano solo con il tuo consenso (vedi cookie policy).
+            buyer, operatore Ho.Re.Ca., produttore, stampa, altro) e il testo del messaggio.
+            Gli strumenti di statistica e di pubblicità si attivano solo con il tuo consenso (vedi sotto e cookie policy).
+          </p>
+          <h2>Statistiche e pubblicità</h2>
+          <p>
+            Se accetti, tramite Google Analytics e Google Ads vengono trattati dati di navigazione (come identificativi nei cookie, pagine viste, dispositivo) per statistiche sulle visite, misurazione delle campagne pubblicitarie e annunci personalizzati. Google riceve questi dati. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a, Reg. UE 2016/679), che puoi revocare in qualsiasi momento dalle preferenze cookie.
           </p>
           <h2>Perché e su quale base</h2>
           <p>

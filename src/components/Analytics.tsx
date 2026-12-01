@@ -8,7 +8,7 @@ const GTM_IDS = [
   "GTM-TBQLLSM5", // Google Ads
 ];
 
-/** Google Tag Manager: si carica solo in produzione e solo dopo il consenso alle statistiche. */
+/** Google Tag Manager: si carica solo in produzione e solo dopo il consenso a statistiche e pubblicità. */
 export function Analytics() {
   const { preferenze } = useConsenso();
   if (process.env.NODE_ENV !== "production" || preferenze?.statistiche !== "accettato") return null;

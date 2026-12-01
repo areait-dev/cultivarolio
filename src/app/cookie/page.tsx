@@ -40,16 +40,24 @@ export default async function Cookie() {
         <ProsaTesto>
           <h2>Cookie tecnici</h2>
           <p>
-            Il sito non usa cookie di profilazione. Per ricordare la tua scelta salva nel browser (localStorage) una sola
-            voce, <code>cultivar-consenso-v1</code>, con l’esito e la data.
+            Per ricordare la tua scelta il sito salva nel browser (localStorage) una sola voce,{" "}
+            <code>cultivar-consenso-v2</code>, con l’esito e la data.
           </p>
           <h2>Statistiche (Google Analytics)</h2>
           <p>
             Solo se accetti, il sito carica Google Tag Manager e Google Analytics, che impostano cookie (come{" "}
-            <code>_ga</code>) per misurare in forma statistica le visite: pagine viste, provenienza, dispositivo. Se
-            rifiuti, non viene caricato nulla di Google. Informativa di{" "}
+            <code>_ga</code>) per misurare in forma statistica le visite: pagine viste, provenienza, dispositivo.
+            Informativa di{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               Google<span className="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+            .
+          </p>
+          <h2>Pubblicità (Google Ads)</h2>
+          <p>
+            Solo se accetti, il sito carica tramite Google Tag Manager anche il tag di Google Ads, che imposta cookie (come <code>_gcl_au</code>) per misurare i risultati delle nostre campagne pubblicitarie e può essere usato per mostrarti annunci personalizzati. Sono cookie di profilazione. Se rifiuti, non vengono caricati Google Tag Manager, Google Analytics né Google Ads. Come Google usa i dati per la pubblicità:{" "}
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+              informativa sugli annunci<span className="sr-only"> (si apre in una nuova scheda)</span>
             </a>
             .
           </p>
@@ -76,7 +84,7 @@ export default async function Cookie() {
           </p>
           <h2>Gestire le tue preferenze</h2>
           <p>
-            Puoi accettare o rifiutare statistiche e video; i video si possono anche accettare uno alla volta. Per cambiare idea:{" "}
+            Puoi accettare o rifiutare statistiche, pubblicità e video; i video si possono anche accettare uno alla volta. Per cambiare idea:{" "}
             <RiapriConsenso />. Puoi anche cancellare i dati del sito dalle impostazioni del browser.
           </p>
           <p>

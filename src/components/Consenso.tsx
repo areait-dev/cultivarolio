@@ -6,13 +6,13 @@ import { Pulsante } from "./Pulsante";
 import s from "./Consenso.module.css";
 
 /**
- * Consenso per i contenuti di terze parti (video YouTube) e per le statistiche (Google Tag Manager / Analytics).
+ * Consenso per i contenuti di terze parti (video YouTube) e per statistiche e pubblicità (Google Tag Manager, Analytics, Ads).
  * Se aggiungi una categoria, estendi `Preferenze` e aggiorna la cookie policy.
  */
 type Stato = "accettato" | "rifiutato";
 type Preferenze = { mediaEsterni: Stato; statistiche: Stato; data: string };
 
-const CHIAVE = "cultivar-consenso-v1";
+const CHIAVE = "cultivar-consenso-v2";
 
 type Ctx = {
   preferenze: Preferenze | null;
@@ -32,7 +32,7 @@ function leggi(): Preferenze | null {
   try {
     const v = localStorage.getItem(CHIAVE);
     const p = v ? (JSON.parse(v) as Partial<Preferenze>) : null;
-    // scelte salvate prima delle statistiche: si chiede di nuovo
+    // scelta incompleta: si chiede di nuovo
     return p && p.mediaEsterni && p.statistiche ? (p as Preferenze) : null;
   } catch {
     return null;
@@ -91,12 +91,12 @@ function Banner({ onScelta }: { onScelta: (s: Stato) => void }) {
     <section className={`${s.banner} superficie-carbone`} role="region" aria-labelledby="consenso-titolo">
       <div className={s.testo}>
         <h2 id="consenso-titolo" className={s.titolo}>
-          Cookie, statistiche e video
+          Cookie, statistiche, pubblicità e video
         </h2>
         <p>
           Usiamo cookie tecnici e, solo se accetti, strumenti di statistica (Google Analytics) per capire come viene
-          usato il sito. I documentari sono ospitati su YouTube, che può impostare cookie propri quando carichi un
-          video.{" "}
+          usato il sito e di pubblicità (Google Ads), anche di profilazione, per le nostre campagne. I documentari sono
+          ospitati su YouTube, che può impostare cookie propri quando carichi un video.{" "}
           <Link href="/cookie" className={s.link}>
             Cookie policy
           </Link>
