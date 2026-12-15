@@ -385,9 +385,9 @@ Iscriviti al canale
 
 | Titolo | Ordine | Luogo | Partner | Illustrazione | Segnaposto |
 |---|---|---|---|---|---|
-| Chiaramonte Gulfi | 1 | Chiaramonte Gulfi (RG) | Frantoi Cutrera srl | grappolo-carbone | sì |
-| Mirabella Imbaccari | 2 | Mirabella Imbaccari (CT) | Frantoi Beretta | ramo-olive-carbone | sì |
-| Partanna | 3 | Partanna (TP) | Olivoil srl – Oleificio Geraci | ramo-colore | sì |
+| Chiaramonte Gulfi | 1 2 Chiaramonte Gulfi (RG) | Frantoi Cutrera srl | grappolo-carbone | sì |
+| Mirabella Imbaccari | 3 | Mirabella Imbaccari (CT) | Frantoi Beretta | ramo-olive-carbone | sì |
+| Partanna | 3 1 Partanna (TP) | Olivoil srl – Oleificio Geraci | ramo-colore | sì |
 
 Descrizione di ogni episodio: «Episodio in lavorazione, in collaborazione con <partner>.» Durata e ID YouTube restano vuoti finché il video non è pronto.
 

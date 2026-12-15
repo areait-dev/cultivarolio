@@ -32,6 +32,16 @@ const articoli: Articolo[] = [
 const documentari: Documentario[] = [
   {
     numero: 1,
+    slug: "partanna",
+    titolo: "Partanna",
+    luogo: "Partanna (TP)",
+    partner: "Olivoil srl – Oleificio Geraci",
+    descrizione: "Episodio in lavorazione, in collaborazione con Olivoil srl – Oleificio Geraci.",
+    illustrazione: "/illustrazioni/ramo-colore.svg",
+    segnaposto: true,
+  },
+  {
+    numero: 2,
     slug: "chiaramonte-gulfi",
     titolo: "Chiaramonte Gulfi",
     luogo: "Chiaramonte Gulfi (RG)",
@@ -41,23 +51,13 @@ const documentari: Documentario[] = [
     segnaposto: true,
   },
   {
-    numero: 2,
+    numero: 3,
     slug: "mirabella-imbaccari",
     titolo: "Mirabella Imbaccari",
     luogo: "Mirabella Imbaccari (CT)",
     partner: "Frantoi Beretta",
     descrizione: "Episodio in lavorazione, in collaborazione con Frantoi Beretta.",
     illustrazione: "/illustrazioni/ramo-olive-carbone.svg",
-    segnaposto: true,
-  },
-  {
-    numero: 3,
-    slug: "partanna",
-    titolo: "Partanna",
-    luogo: "Partanna (TP)",
-    partner: "Olivoil srl – Oleificio Geraci",
-    descrizione: "Episodio in lavorazione, in collaborazione con Olivoil srl – Oleificio Geraci.",
-    illustrazione: "/illustrazioni/ramo-colore.svg",
     segnaposto: true,
   },
 ];

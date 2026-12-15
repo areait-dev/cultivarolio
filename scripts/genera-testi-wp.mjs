@@ -104,9 +104,9 @@ campo("Testo", t.home.invito.testo);
 campo("Pulsante", t.home.invito.pulsante);
 
 const documentari = [
-  ["Chiaramonte Gulfi", 1, "Chiaramonte Gulfi (RG)", "Frantoi Cutrera srl", "grappolo-carbone"],
-  ["Mirabella Imbaccari", 2, "Mirabella Imbaccari (CT)", "Frantoi Beretta", "ramo-olive-carbone"],
-  ["Partanna", 3, "Partanna (TP)", "Olivoil srl – Oleificio Geraci", "ramo-colore"],
+  ["Chiaramonte Gulfi", 2, "Chiaramonte Gulfi (RG)", "Frantoi Cutrera srl", "grappolo-carbone"],
+  ["Mirabella Imbaccari", 3, "Mirabella Imbaccari (CT)", "Frantoi Beretta", "ramo-olive-carbone"],
+  ["Partanna", 1, "Partanna (TP)", "Olivoil srl – Oleificio Geraci", "ramo-colore"],
 ];
 righe.push("\n## Documentari (CPT «Documentari»)\n");
 righe.push("| Titolo | Ordine | Luogo | Partner | Illustrazione | Segnaposto |\n|---|---|---|---|---|---|");
