@@ -65,6 +65,12 @@ export async function PiePagina() {
             <Link href="/cookie">Cookie policy</Link>
             <RiapriConsenso />
           </nav>
+          <span className={s.credito}>
+            Powered by{" "}
+            <a href="https://promocommunication.it" target="_blank" rel="noopener">
+              Promo Communication
+            </a>
+          </span>
         </div>
       </div>
     </footer>

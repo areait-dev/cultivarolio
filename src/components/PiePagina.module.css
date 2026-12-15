@@ -66,6 +66,15 @@
   min-height: 44px; /* bersaglio touch */
   text-underline-offset: 3px;
 }
+.credito {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px; /* bersaglio touch */
+}
+.credito a {
+  text-underline-offset: 3px;
+}
 
 @media (max-width: 960px) {
   .alto {
