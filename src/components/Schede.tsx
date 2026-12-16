@@ -20,11 +20,11 @@ export function SchedaDocumentario({ doc, livello = 3 }: { doc: Documentario; li
         <span className={s.durata}>{doc.durata ?? "In arrivo"}</span>
       </div>
       <p className={s.meta}>
-        {doc.luogo}, episodio {doc.numero}
+        {doc.titolo}, episodio {doc.numero}
       </p>
       <H className={`${s.titolo} ${s.titoloDoc}`}>
         <Link href={`/documentari#${doc.slug}`} className={s.link}>
-          {doc.titolo}
+          {doc.luogo}
         </Link>
       </H>
     </article>
