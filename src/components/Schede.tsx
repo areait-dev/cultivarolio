@@ -12,8 +12,13 @@ export function SchedaDocumentario({ doc, livello = 3 }: { doc: Documentario; li
   return (
     <article className={s.scheda}>
       <div className={s.media} aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.mediaIllustrazione} src={PITTOGRAMMA} alt="" loading="lazy" />
+        {doc.copertina ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={s.mediaCopertina} src={doc.copertina.src} alt="" loading="lazy" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={s.mediaIllustrazione} src={PITTOGRAMMA} alt="" loading="lazy" />
+        )}
         <span className={s.play}>
           <IconaPlay width={28} height={28} />
         </span>

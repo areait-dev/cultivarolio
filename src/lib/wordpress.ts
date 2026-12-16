@@ -286,7 +286,7 @@ export async function getArticoloWp(slug: string): Promise<Articolo | null> {
 export async function getDocumentariWp(): Promise<Documentario[]> {
   const post = await wpGet<WpDocumentario[]>(
     "/documentari",
-    { per_page: 100, orderby: "menu_order", order: "asc", _fields: "id,slug,date,title,menu_order,acf,yoast_head_json" },
+    { per_page: 100, orderby: "menu_order", order: "asc", acf_format: "standard", _fields: "id,slug,date,title,menu_order,acf,yoast_head_json" },
     { bozza: true },
   );
   return (post ?? []).map((p, i) => {
@@ -328,7 +328,7 @@ export type SlugPagina = (typeof SLUG_PAGINE)[number];
 export const getPagineWp = cache(async (): Promise<Partial<Record<SlugPagina, WpPagina>>> => {
   const lista = await wpGet<WpPagina[]>(
     "/pages",
-    { slug: SLUG_PAGINE.join(","), per_page: 20, _fields: "id,slug,date,title,content,acf,yoast_head_json" },
+    { slug: SLUG_PAGINE.join(","), per_page: 20, acf_format: "standard", _fields: "id,slug,date,title,content,acf,yoast_head_json" },
     { bozza: true },
   );
   const mappa: Partial<Record<SlugPagina, WpPagina>> = {};
