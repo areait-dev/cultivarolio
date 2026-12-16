@@ -294,7 +294,7 @@ export async function getDocumentariWp(): Promise<Documentario[]> {
     return {
       numero: p.menu_order && p.menu_order > 0 ? p.menu_order : i + 1,
       slug: p.slug,
-      titolo: testoPulito(p.title.rendered),
+      titolo: stringa(acf.titolo_documentario) ?? testoPulito(p.title.rendered),
       luogo: stringa(acf.luogo) ?? "",
       partner: stringa(acf.partner) ?? "",
       durata: stringa(acf.durata),

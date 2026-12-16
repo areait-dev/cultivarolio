@@ -3,6 +3,26 @@
     "title": "Documentario",
     "fields": [
         {
+            "key": "field_cultivar_documentario_titolo_documentario",
+            "label": "Titolo del documentario",
+            "name": "titolo_documentario",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Titolo mostrato sul sito. Se vuoto si usa il titolo del post (il nome della città).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_cultivar_documentario_luogo",
             "label": "Luogo",
             "name": "luogo",

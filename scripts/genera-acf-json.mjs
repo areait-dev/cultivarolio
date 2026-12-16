@@ -147,6 +147,9 @@ const gruppi = [
     "documentario",
     "Documentario",
     [
+      testo("titolo_documentario", "Titolo del documentario", {
+        istruzioni: "Titolo mostrato sul sito. Se vuoto si usa il titolo del post (il nome della città).",
+      }),
       testo("luogo", "Luogo", { istruzioni: "Città e provincia, es. «Chiaramonte Gulfi (RG)».", obbligatorio: true }),
       testo("partner", "Partner", { istruzioni: "Es. «Frantoi Cutrera srl»." }),
       testo("durata", "Durata", {
