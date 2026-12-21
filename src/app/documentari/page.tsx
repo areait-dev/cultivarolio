@@ -9,11 +9,8 @@ import { VideoYouTube } from "@/components/VideoYouTube";
 import { getDocumentari } from "@/lib/content";
 import { durataIso } from "@/lib/format";
 import { assoluto, metaPagina } from "@/lib/seo";
-import { getSeoPagina, getSito, getTesti } from "@/lib/dati-sito";
+import { getSeoPagina, getShort, getSito, getTesti } from "@/lib/dati-sito";
 import s from "./pagina.module.css";
-
-// ID dello short di @cultivarolio (la parte dopo /shorts/ nell'URL). Vuoto = sezione nascosta.
-const SHORT_YOUTUBE_ID = "EEx6FPduBBs";
 
 // ISR: gli episodi arrivano dal CMS
 export const revalidate = 3600;
@@ -24,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Documentari() {
-  const [documentari, testi, site] = await Promise.all([getDocumentari(), getTesti(), getSito()]);
+  const [documentari, testi, site, sezioneShort] = await Promise.all([getDocumentari(), getTesti(), getSito(), getShort()]);
   const t = testi.documentari;
 
   const dati = documentari.map((d) => ({
@@ -97,18 +94,27 @@ export default async function Documentari() {
         ))}
       </Sezione>
 
-      {SHORT_YOUTUBE_ID && (
+      {sezioneShort.short.length > 0 && (
         <Sezione className={s.inBreve}>
           <div className={s.short}>
             <div className={s.testo}>
               <Meta>In breve</Meta>
               <TitoloDisplay as="h2" dimensione="l" minuscolo={false}>
-                Un assaggio in pochi secondi
+                {sezioneShort.titolo}
               </TitoloDisplay>
-              <p>Gli short del nostro canale: il racconto dell’olio in formato breve.</p>
+              <p>{sezioneShort.intro}</p>
             </div>
-            <div className={s.videoShort}>
-              <VideoYouTube titolo="Cultivar in breve" youtubeId={SHORT_YOUTUBE_ID} />
+            <div className={s.elencoShort}>
+              {sezioneShort.short.map((v, i) => (
+                <figure key={v.youtubeId + i} className={s.videoShort}>
+                  <VideoYouTube
+                    titolo={v.titolo ?? `Cultivar in breve ${i + 1}`}
+                    youtubeId={v.youtubeId}
+                    copertina={v.fermoImmagine}
+                  />
+                  {v.titolo && <figcaption>{v.titolo}</figcaption>}
+                </figure>
+              ))}
             </div>
           </div>
         </Sezione>

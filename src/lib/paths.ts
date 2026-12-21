@@ -33,6 +33,8 @@ export function percorsiDaRigenerare(postType: string, slug: string): PercorsoDa
     case "documentario":
       // i documentari compaiono anche in home e nei "territori" de Il progetto
       return [{ percorso: "/" }, { percorso: "/documentari" }, { percorso: "/il-progetto" }];
+    case "short":
+      return [{ percorso: "/documentari" }];
     case "page":
       if (slug === SLUG_OPZIONI_GLOBALI) return [{ percorso: "/", tipo: "layout" }];
       return PAGINE_PUBBLICHE[slug] ? [{ percorso: PAGINE_PUBBLICHE[slug] }] : [];
@@ -48,6 +50,8 @@ export function percorsoAnteprima(postType: string, slug: string): string | null
       return slug ? `/blog/${encodeURIComponent(slug)}` : null;
     case "documentario":
       return slug ? `/documentari#${encodeURIComponent(slug)}` : "/documentari";
+    case "short":
+      return "/documentari";
     case "page":
       return slug === SLUG_OPZIONI_GLOBALI ? "/" : (PAGINE_PUBBLICHE[slug] ?? null);
     default:

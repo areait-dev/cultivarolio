@@ -181,6 +181,21 @@ const gruppi = [
     },
   ),
   gruppo(
+    "short",
+    "Short YouTube",
+    [
+      testo("link", "Link o ID dello short", {
+        istruzioni: "Incolla il link (youtube.com/shorts/…) o il solo ID di 11 caratteri.",
+        obbligatorio: true,
+      }),
+      immagine("fermo_immagine", "Fermo immagine", {
+        istruzioni: "Anteprima mostrata prima del play (formato verticale 9:16). Se vuota si usa l'illustrazione del marchio.",
+      }),
+    ],
+    perTipo("short"),
+    { descrizione: "Il titolo serve solo a te per riconoscerlo. L'ordine sul sito si imposta con «Ordine» (Attributi della pagina)." },
+  ),
+  gruppo(
     "articolo",
     "Articolo del blog",
     [
@@ -266,6 +281,10 @@ const gruppi = [
       area("intro", "Introduzione", { righe: 4 }),
       area("invito", "Invito a iscriversi", { righe: 2 }),
       testo("pulsante", "Pulsante"),
+      sezione("short", "Sezione short («In breve»)", [
+        testo("titolo", "Titolo della sezione", { segnaposto: "Un assaggio in pochi secondi" }),
+        area("intro", "Introduzione", { righe: 2 }),
+      ], { istruzioni: "Gli short si aggiungono dal menu «Short» di WordPress (uno per voce, ordine con «Ordine»)." }),
     ],
     perPagina("documentari"),
   ),

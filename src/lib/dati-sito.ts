@@ -3,9 +3,11 @@ import { cache } from "react";
 import { site, type Sito } from "./site";
 import { testiDefault, type Testi } from "./testi";
 import { sanitizzaHtml } from "./html-sicuro";
+import type { Immagine } from "./content/types";
 import {
   acfDi,
   getPagineWp,
+  getShortWp,
   gruppo,
   immagineAcf,
   stringa,
@@ -147,6 +149,23 @@ export const getTesti = cache(async (): Promise<Testi> => {
       intro: t(contatti.intro, d.contatti.intro),
       profili: righe(contatti.profili).length ? righe(contatti.profili) : [...d.contatti.profili],
     },
+  };
+});
+
+// --- short YouTube (pagina Documentari) ----------------------------------------
+
+const SHORT_RISERVA = "EEx6FPduBBs"; // short di @cultivarolio, usato finché in WordPress non ne è stato inserito nessuno
+
+export type ShortYoutube = { youtubeId: string; titolo?: string; fermoImmagine?: Immagine };
+export type SezioneShort = { titolo: string; intro: string; short: ShortYoutube[] };
+
+export const getShort = cache(async (): Promise<SezioneShort> => {
+  const [pagine, short] = await Promise.all([getPagineWp(), getShortWp()]);
+  const sezione = gruppo(acfDi(pagine.documentari).short);
+  return {
+    titolo: t(sezione.titolo, "Un assaggio in pochi secondi"),
+    intro: t(sezione.intro, "Gli short del nostro canale: il racconto dell’olio in formato breve."),
+    short: short.length ? short : [{ youtubeId: SHORT_RISERVA }],
   };
 });
 

@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const CULTIVAR_DOMINIO = 'cultivarolio.it';
 
 /** Tipi di contenuto che fanno rigenerare il frontend. */
-const CULTIVAR_TIPI_REVALIDATE = array( 'articolo', 'documentario', 'page' );
+const CULTIVAR_TIPI_REVALIDATE = array( 'articolo', 'documentario', 'short', 'page' );
 
 /* -------------------------------------------------------------------------
  * Utilità
@@ -178,6 +178,28 @@ add_action(
 				// Il titolo è la città; "Ordine" (page-attributes) è il numero dell'episodio.
 				'supports'      => array( 'title', 'page-attributes' ),
 				'rewrite'       => array( 'slug' => 'documentari-wp' ),
+			)
+		);
+
+		register_post_type(
+			'short',
+			array(
+				'labels'        => array(
+					'name'          => 'Short',
+					'singular_name' => 'Short',
+					'add_new_item'  => 'Aggiungi short',
+					'edit_item'     => 'Modifica short',
+					'menu_name'     => 'Short',
+				),
+				'public'        => true,
+				'has_archive'   => false,
+				'show_in_rest'  => true,
+				'rest_base'     => 'short',
+				'menu_icon'     => 'dashicons-smartphone',
+				'menu_position' => 7,
+				// Il titolo serve solo a riconoscerlo; "Ordine" decide la posizione sul sito.
+				'supports'      => array( 'title', 'page-attributes' ),
+				'rewrite'       => array( 'slug' => 'short-wp' ),
 			)
 		);
 

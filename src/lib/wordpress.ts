@@ -112,7 +112,7 @@ function illustrazione(v: unknown): string | undefined {
   return nome && ILLUSTRAZIONE.test(nome) ? `/illustrazioni/${nome}.svg` : undefined;
 }
 
-function idYoutube(v: unknown): string | undefined {
+export function idYoutube(v: unknown): string | undefined {
   const t = stringa(v);
   if (!t) return undefined;
   const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) ?? t.match(/^([\w-]{11})$/);
@@ -306,6 +306,25 @@ export async function getDocumentariWp(): Promise<Documentario[]> {
       segnaposto: acf.segnaposto === true || acf.segnaposto === 1 || undefined,
     };
   });
+}
+
+// ---------------------------------------------------------------------------
+// Short YouTube
+// ---------------------------------------------------------------------------
+
+export async function getShortWp(): Promise<{ youtubeId: string; titolo: string; fermoImmagine?: Immagine }[]> {
+  const post = await wpGet<WpBase[]>(
+    "/short",
+    { per_page: 100, orderby: "menu_order", order: "asc", acf_format: "standard", _fields: "id,slug,title,menu_order,acf" },
+    { bozza: true },
+  );
+  const voci: { youtubeId: string; titolo: string; fermoImmagine?: Immagine }[] = [];
+  for (const p of post ?? []) {
+    const acf = acfDi(p);
+    const youtubeId = idYoutube(acf.link);
+    if (youtubeId) voci.push({ youtubeId, titolo: testoPulito(p.title.rendered), fermoImmagine: immagineAcf(acf.fermo_immagine) });
+  }
+  return voci;
 }
 
 // ---------------------------------------------------------------------------

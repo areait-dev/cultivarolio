@@ -46,8 +46,18 @@ section.inBreve {
   padding-top: var(--space-7);
   border-top: var(--bordo-sottile) solid var(--bordo-tenue);
 }
+.elencoShort {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+  gap: var(--space-5);
+}
 .videoShort {
-  width: min(100%, 340px);
+  width: 100%;
+  margin: 0;
+}
+.videoShort figcaption {
+  margin-top: var(--space-3);
+  font: var(--peso-semibold) var(--fs-sm) / 1.35 var(--famiglia-sans);
 }
 .videoShort > div {
   aspect-ratio: 9 / 16;
